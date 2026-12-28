@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tesla authorization result</title>
+</head>
+<body>
+<p>Copy the code and state below. This page does not send them anywhere.</p>
+<p>code</p>
+<pre id="code"></pre>
+<p>state</p>
+<pre id="state"></pre>
+<script>
+(function () {
+  var params = new URLSearchParams(window.location.search);
+  var code = params.get("code");
+  var state = params.get("state");
+  document.getElementById("code").textContent = code === null ? "(missing)" : code;
+  document.getElementById("state").textContent = state === null ? "(missing)" : state;
+})();
+</script>
+</body>
+</html>
